@@ -12,12 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  pick:
-    uses: guhcostan/ci-fallback/.github/workflows/pick.yml@main
-
   test:
-    needs: pick
-    runs-on: ${{ needs.pick.outputs.local == 'true' && github.run_attempt == '1' && fromJSON('["self-hosted","macOS","ARM64"]') || 'macos-latest' }}
+    runs-on: macos-latest
     
     strategy:
       matrix:
