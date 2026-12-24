@@ -192,7 +192,7 @@ export async function cleanCommand(options: CleanCommandOptions): Promise<CleanS
   cleanProgress?.finish();
 
   if (options.dryRun) console.log(`[DRY RUN] Would free ${formatSize(cleanResults.wouldFreeSpace ?? 0)}; would back up ${formatSize(cleanResults.wouldBackUpSize ?? 0)}`);
-  else await printCleanResults(cleanResults);
+  else await printCleanResults(cleanResults, !options.yes);
 
   // Failures during deletion must be visible to callers (CI, cron, scripts)
   if (cleanResults.totalErrors > 0) {
@@ -304,7 +304,7 @@ async function selectItemsInteractively(
   return selectedItems;
 }
 
-async function printCleanResults(summary: CleanSummary): Promise<void> {
+async function printCleanResults(summary: CleanSummary, askForDonation: boolean): Promise<void> {
   console.log();
   console.log(chalk.bold.green('✓ Cleaning Complete'));
   console.log(chalk.dim('─'.repeat(50)));
@@ -331,7 +331,8 @@ async function printCleanResults(summary: CleanSummary): Promise<void> {
 
   console.log();
 
-  if (summary.totalCleanedItems > 0 && summary.totalFreedSpace > 0) {
+  // --yes means no prompts: a question here would hang a script
+  if (askForDonation && summary.totalCleanedItems > 0 && summary.totalFreedSpace > 0) {
     await showDonationMessage();
   }
 }

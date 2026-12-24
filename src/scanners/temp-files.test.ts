@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdtemp, writeFile, mkdir, rm } from 'fs/promises';
+import { mkdtemp, writeFile, mkdir, rm, utimes } from 'fs/promises';
 import { join } from 'path';
 import { tmpdir } from 'os';
 import { TempFilesScanner } from './temp-files.js';
@@ -38,7 +38,7 @@ describe('TempFilesScanner', () => {
       varFolders: join(testDir, 'nonexistent'),
     });
 
-    const result = await scanner.scan();
+    const result = await scanner.scan({ tempFilesMinAgeHours: 0 });
 
     expect(result.category.id).toBe('temp-files');
     expect(result.items.length).toBe(2);
@@ -56,7 +56,7 @@ describe('TempFilesScanner', () => {
       varFolders: varFolders,
     });
 
-    const result = await scanner.scan();
+    const result = await scanner.scan({ tempFilesMinAgeHours: 0 });
 
     expect(result.items.length).toBeGreaterThanOrEqual(1);
   });
@@ -68,7 +68,7 @@ describe('TempFilesScanner', () => {
       varFolders: join(testDir, 'nonexistent2'),
     });
 
-    const result = await scanner.scan();
+    const result = await scanner.scan({ tempFilesMinAgeHours: 0 });
 
     expect(result.items).toHaveLength(0);
     expect(result.totalSize).toBe(0);
@@ -88,11 +88,31 @@ describe('TempFilesScanner', () => {
       varFolders: join(testDir, 'nonexistent'),
     });
 
-    const result = await scanner.scan();
+    const result = await scanner.scan({ tempFilesMinAgeHours: 0 });
 
     expect(result.totalSize).toBe(content1.length + content2.length);
   });
+
+  it('leaves anything touched in the last 24 hours alone, even deep inside an old folder', async () => {
+    const tmpDir = join(testDir, 'tmp');
+    const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000);
+    for (const dir of ['stale', 'active']) {
+      await mkdir(join(tmpDir, dir, 'nested'), { recursive: true });
+      await writeFile(join(tmpDir, dir, 'nested', 'data'), 'content');
+    }
+    await writeFile(join(tmpDir, 'fresh.tmp'), 'content');
+    await writeFile(join(tmpDir, 'old.tmp'), 'content');
+    for (const path of ['old.tmp', 'stale/nested/data', 'stale/nested', 'stale', 'active/nested', 'active']) {
+      await utimes(join(tmpDir, path), twoDaysAgo, twoDaysAgo);
+    }
+
+    vi.spyOn(paths, 'PATHS', 'get').mockReturnValue({
+      ...paths.PATHS,
+      tmp: tmpDir,
+      varFolders: join(testDir, 'nonexistent'),
+    });
+
+    const names = (await scanner.scan()).items.map((i) => i.name).sort();
+    expect(names).toEqual(['old.tmp', 'stale']);
+  });
 });
-
-
-

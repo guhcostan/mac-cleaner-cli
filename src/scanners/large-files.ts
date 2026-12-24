@@ -1,6 +1,6 @@
 import { BaseScanner } from './base-scanner.js';
 import { CATEGORIES, type ScanResult, type ScannerOptions, type CleanableItem } from '../types.js';
-import { PATHS, exists, SIZE_THRESHOLDS, debugError } from '../utils/index.js';
+import { PATHS, exists, SIZE_THRESHOLDS, debugError, loadConfig } from '../utils/index.js';
 import { readdir, stat } from 'fs/promises';
 import { join } from 'path';
 
@@ -8,7 +8,7 @@ export class LargeFilesScanner extends BaseScanner {
   category = CATEGORIES['large-files'];
 
   async scan(options?: ScannerOptions): Promise<ScanResult> {
-    const minSize = options?.minSize ?? SIZE_THRESHOLDS.LARGE_FILE;
+    const minSize = options?.minSize ?? (await loadConfig()).largeFilesMinSize ?? SIZE_THRESHOLDS.LARGE_FILE;
     const items: CleanableItem[] = [];
 
     const searchPaths = [PATHS.downloads, PATHS.documents];

@@ -13,6 +13,7 @@ import { TrashScanner } from './trash.js';
 import { DownloadsScanner } from './downloads.js';
 import { BrowserCacheScanner } from './browser-cache.js';
 import { DevCacheScanner } from './dev-cache.js';
+import { XcodeArchivesScanner } from './xcode-archives.js';
 import { HomebrewScanner } from './homebrew.js';
 import { DockerScanner } from './docker.js';
 import { IosBackupsScanner } from './ios-backups.js';
@@ -35,6 +36,7 @@ export const ALL_SCANNERS: Record<CategoryId, Scanner> = {
   'downloads': new DownloadsScanner(),
   'browser-cache': new BrowserCacheScanner(),
   'dev-cache': new DevCacheScanner(),
+  'xcode-archives': new XcodeArchivesScanner(),
   'homebrew': new HomebrewScanner(),
   'docker': new DockerScanner(),
   'ios-backups': new IosBackupsScanner(),
@@ -199,6 +201,7 @@ export {
   DownloadsScanner,
   BrowserCacheScanner,
   DevCacheScanner,
+  XcodeArchivesScanner,
   HomebrewScanner,
   DockerScanner,
   IosBackupsScanner,

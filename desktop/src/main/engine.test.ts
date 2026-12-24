@@ -36,6 +36,12 @@ describe('scanCategories', () => {
     expect(events).toEqual([0, 1]);
   });
 
+  it('passes the temp files age limit to the scanners', async () => {
+    const temp = fakeScanner('temp-files', []);
+    await scanCategories({ 'temp-files': temp }, ['temp-files'], undefined, { tempFilesMinAgeHours: 6 });
+    expect(temp.scan).toHaveBeenCalledWith(expect.objectContaining({ tempFilesMinAgeHours: 6 }));
+  });
+
   it('turns a scanner crash into an error result', async () => {
     const registry = { trash: fakeScanner('trash', [], { failScan: true }) };
     const [result] = await scanCategories(registry, ['trash']);

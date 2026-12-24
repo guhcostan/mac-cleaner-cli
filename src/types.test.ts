@@ -11,6 +11,7 @@ describe('CATEGORIES', () => {
       'downloads',
       'browser-cache',
       'dev-cache',
+      'xcode-archives',
       'homebrew',
       'docker',
       'ios-backups',
@@ -54,7 +55,7 @@ describe('CATEGORIES', () => {
   });
 
   it('should mark risky categories correctly', () => {
-    const riskyCategories = ['downloads', 'ios-backups', 'mail-attachments', 'language-files', 'large-files', 'git-worktrees'];
+    const riskyCategories = ['xcode-archives', 'downloads', 'ios-backups', 'mail-attachments', 'language-files', 'large-files', 'git-worktrees'];
 
     for (const id of riskyCategories) {
       expect(CATEGORIES[id as keyof typeof CATEGORIES].safetyLevel).toBe('risky');

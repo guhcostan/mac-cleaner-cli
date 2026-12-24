@@ -1,7 +1,7 @@
 import { runScans } from '../../../src/scanners/index.js';
 import { cleanSelectedResults, scanTotals } from '../../../src/utils/cleanup.js';
 import { randomUUID } from 'crypto';
-import { CATEGORIES, type CategoryId, type CleanableItem, type ScanResult, type Scanner } from '../../../src/types.js';
+import { CATEGORIES, type CategoryId, type CleanableItem, type ScanResult, type Scanner, type ScannerOptions } from '../../../src/types.js';
 import type {
   CategoryRunResult,
   CategoryScanPreview,
@@ -40,11 +40,12 @@ export function filterItemsForAutoClean(result: ScanResult, options: AutoFilterO
 export async function scanCategories(
   registry: ScannerRegistry,
   categoryIds: CategoryId[],
-  onProgress?: (event: ProgressEvent) => void
+  onProgress?: (event: ProgressEvent) => void,
+  scanOptions: Pick<ScannerOptions, 'tempFilesMinAgeHours'> = {}
 ): Promise<ScanResult[]> {
   const ids = categoryIds.filter((id) => registry[id]);
   onProgress?.({ phase: 'scanning', completed: 0, total: ids.length, current: '' });
-  const summary = await runScans(ids, { onProgress: (completed, total, scanner) => onProgress?.({ phase: 'scanning', completed, total, current: scanner.category.name }) }, undefined, registry);
+  const summary = await runScans(ids, { ...scanOptions, onProgress: (completed, total, scanner) => onProgress?.({ phase: 'scanning', completed, total, current: scanner.category.name }) }, undefined, registry);
   return summary.results;
 }
 

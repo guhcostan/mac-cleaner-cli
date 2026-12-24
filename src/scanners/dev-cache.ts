@@ -50,24 +50,6 @@ export class DevCacheScanner extends BaseScanner {
       }
     }
 
-    if (await exists(PATHS.xcodeArchives)) {
-      try {
-        const size = await getSize(PATHS.xcodeArchives);
-        if (size > 0) {
-          const stats = await stat(PATHS.xcodeArchives);
-          items.push({
-            path: PATHS.xcodeArchives,
-            size,
-            name: 'Xcode Archives',
-            isDirectory: true,
-            modifiedAt: stats.mtime,
-          });
-        }
-      } catch (error) {
-        debugError('dev-cache Xcode archives', error);
-      }
-    }
-
     return this.createResult(items);
   }
 }
