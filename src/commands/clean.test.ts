@@ -619,6 +619,16 @@ describe('clean command backup handling', () => {
     consoleSpy.mockRestore();
   });
 
+  it('asks nothing with --yes, not even for a donation', async () => {
+    setup(trashScanner());
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await cleanCommand({ all: true, yes: true });
+
+    expect(inquirerPrompts.confirm).not.toHaveBeenCalled();
+    consoleSpy.mockRestore();
+  });
+
   it('passes a backup directory to the scanner when backupEnabled is on', async () => {
     const scanner = trashScanner();
     setup(scanner);

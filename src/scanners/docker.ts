@@ -5,6 +5,10 @@ import { access } from 'fs/promises';
 import { constants } from 'fs';
 import { debugError } from '../utils/index.js';
 
+const QUERY_TIMEOUT_MS = 30_000;
+/** Deleting tens of gigabytes takes minutes; this only stops a hung process. */
+const CLEANUP_TIMEOUT_MS = 30 * 60_000;
+
 /**
  * Known safe Docker binary locations on macOS.
  * We check these in order to avoid $PATH manipulation attacks.
@@ -61,10 +65,10 @@ async function findDockerBinary(): Promise<string | null> {
 /**
  * Executes a command using spawn (safer than exec) and returns stdout.
  */
-function execCommand(command: string, args: string[]): Promise<string> {
+function execCommand(command: string, args: string[], timeout = QUERY_TIMEOUT_MS): Promise<string> {
   return new Promise((resolve, reject) => {
     const proc = spawn(command, args, {
-      timeout: 30000, // 30 second timeout
+      timeout,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 
@@ -125,11 +129,15 @@ export class DockerScanner extends BaseScanner {
           continue;
         }
 
+        // Volumes are never pruned, so do not promise their space either
+        const path = `docker:${normalizedType.replace(/\s+/g, '-')}`;
+        if (!PRUNE_PLANS[path]) continue;
+
         const reclaimableBytes = this.parseDockerSize(reclaimable);
 
         if (reclaimableBytes > 0) {
           items.push({
-            path: `docker:${normalizedType.replace(/\s+/g, '-')}`,
+            path,
             size: reclaimableBytes,
             name: `Docker ${type}`,
             isDirectory: false,
@@ -210,7 +218,7 @@ export class DockerScanner extends BaseScanner {
     let cleanedItems = 0;
     for (const { item, plan } of plans) {
       try {
-        await execCommand(this.dockerPath, plan.args);
+        await execCommand(this.dockerPath, plan.args, CLEANUP_TIMEOUT_MS);
         freedSpace += item.size;
         cleanedItems++;
       } catch (error) {
