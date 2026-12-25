@@ -2,8 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://guhcostan.github.io/mac-cleaner-cli/</loc>
-    <lastmod>2026-07-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://guhcostan.github.io/mac-cleaner-cli/cleanmymac-alternative/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

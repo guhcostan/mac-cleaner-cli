@@ -40,7 +40,14 @@
     "log-cleaner",
     "disk-cleaner",
     "developer-tools",
-    "devtools"
+    "devtools",
+    "mac-cleaner",
+    "macos-cleaner",
+    "free-disk-space",
+    "cleanmymac-alternative",
+    "node-modules",
+    "docker",
+    "uninstaller"
   ],
   "author": "guhcostan",
   "license": "MIT",

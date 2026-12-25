@@ -1,11 +1,11 @@
-# mac-cleaner-cli
+# mac-cleaner-cli: free, open-source Mac cleaner for the terminal
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/banner.png" alt="mac-cleaner-cli — free macOS disk space cleaner CLI tool" width="100%">
 </p>
 
 <p align="center">
-  Free up disk space on macOS with a single command. Removes caches, logs, Homebrew leftovers, Xcode DerivedData, and junk files — all from your terminal.<br>
+  mac-cleaner-cli is a free macOS command-line tool that frees up disk space. It finds caches, logs, Homebrew leftovers, Xcode DerivedData, stale node_modules and junk files, and deletes only what you select.<br>
   No subscription. No telemetry. No bloatware.
 </p>
 
@@ -61,8 +61,8 @@ Prefer not to open a terminal? **Mac Cleaner** is a menu bar app built on the sa
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/app-dark.png">
-    <img src="assets/screenshots/app-light.png" alt="Mac Cleaner menu bar app: space freed, disk usage, last run and next automatic clean" width="620">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/screenshots/app-dark.png">
+    <img src="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/screenshots/app-light.png" alt="Mac Cleaner menu bar app: space freed, disk usage, last run and next automatic clean" width="620">
   </picture>
 </p>
 
@@ -74,8 +74,8 @@ Prefer not to open a terminal? **Mac Cleaner** is a menu bar app built on the sa
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/app-tour-dark.png">
-    <img src="assets/screenshots/app-tour-light.png" alt="Deep Clean asking to confirm a hard delete, the History of runs, and the Settings with the daily schedule" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/screenshots/app-tour-dark.png">
+    <img src="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/screenshots/app-tour-light.png" alt="Deep Clean asking to confirm a hard delete, the History of runs, and the Settings with the daily schedule" width="100%">
   </picture>
 </p>
 
@@ -113,15 +113,15 @@ The `.dmg` files are also on [Releases](https://github.com/guhcostan/mac-cleaner
 | 📱 **App Uninstaller** | Remove apps completely with all associated files |
 | 🔧 **Maintenance** | Flush DNS cache, free purgeable space |
 | 🔒 **Privacy First** | 100% offline — no data ever leaves your machine |
-| 📦 **Minimal Dependencies** | Only 5 runtime deps, all from trusted maintainers |
+| 📦 **Minimal Dependencies** | Only 6 runtime dependencies |
 
 ## 💰 vs. Paid Alternatives
 
-| | Mac Cleaner CLI | CleanMyMac X | DaisyDisk |
+| | Mac Cleaner CLI | CleanMyMac | DaisyDisk |
 |---|---|---|---|
 | **Price** | **Free** | $39.95/year | $9.99 one-time |
 | **Open Source** | ✅ | ❌ | ❌ |
-| **Telemetry / Analytics** | ❌ None | ⚠️ Yes | ⚠️ Yes |
+| **Usage analytics** | None | [On by default](https://macpaw.com/how-to/is-cleanmymac-safe) (website version), can be turned off | [None](https://daisydiskapp.com/) |
 | **Works via terminal** | ✅ | ❌ | ❌ |
 | **Menu bar app** | ✅ | ✅ | ❌ |
 | **Automatic daily cleaning** | ✅ | ✅ | ❌ |
@@ -129,6 +129,8 @@ The `.dmg` files are also on [Releases](https://github.com/guhcostan/mac-cleaner
 | **Customizable** | ✅ Fork it | ❌ | ❌ |
 | **App Uninstaller** | ✅ | ✅ | ❌ |
 | **File-level selection** | ✅ | ✅ | ✅ |
+
+See the [full comparison](https://guhcostan.github.io/mac-cleaner-cli/cleanmymac-alternative/), including Mole and what this tool does not do.
 
 ## 🎯 What It Cleans
 
@@ -396,11 +398,33 @@ mac-cleaner-cli
 | ✅ **Open Source** | All code publicly available for audit |
 | ✅ **No Network** | Operates 100% offline (only `app install` talks to GitHub, to download the app) |
 | ✅ **No Root Required** | All operations run as current user |
-| ✅ **Minimal Deps** | Only 5 runtime dependencies |
+| ✅ **Minimal Deps** | Only 6 runtime dependencies |
 | ✅ **CI/CD** | Every release tested with TypeScript, ESLint, and automated tests |
 | ✅ **Socket.dev** | Dependencies monitored for supply chain attacks |
 
 Found a vulnerability? Report it via [GitHub Security Advisories](https://github.com/guhcostan/mac-cleaner-cli/security/advisories/new).
+
+## ❓ FAQ
+
+### Is mac-cleaner-cli safe?
+
+Yes, if you review what you select. It shows every category and its size before deleting, asks for confirmation, hides risky categories unless you opt in, and refuses to delete protected system paths. Use `--dry-run` to preview. Deletion is permanent unless you [turn on backups](#backups-opt-in).
+
+### Is it a free alternative to CleanMyMac?
+
+For disk cleanup and app uninstalling, yes. It does not scan for malware.
+
+### How do I clear Xcode DerivedData or System Data on a Mac?
+
+Run `npx mac-cleaner-cli scan` to see the sizes, then `npx mac-cleaner-cli` to choose what to remove. These guides also show how to do it by hand:
+
+- [How to clear Xcode DerivedData](https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/)
+- [What System Data is on Mac, and how to reduce it](https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/)
+- [Free up disk space on Mac from the terminal](https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/)
+
+### Can it clean my Mac automatically?
+
+Yes. Use `clean --categories … --yes` in a scheduled script, or install the [menu bar app](https://guhcostan.github.io/mac-cleaner-cli/#app), which cleans once a day.
 
 ## 🛠️ Development
 

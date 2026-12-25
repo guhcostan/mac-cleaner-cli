@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is System Data on Mac, and How to Reduce It</title>
+  <meta name="description" content="System Data on Mac covers caches, logs, snapshots and other files macOS does not sort elsewhere. See what is using the space and what is safe to delete.">
+  <link rel="canonical" href="https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mac-cleaner-cli">
+  <meta property="og:title" content="What Is System Data on Mac, and How to Reduce It">
+  <meta property="og:description" content="System Data on Mac covers caches, logs, snapshots and other files macOS does not sort elsewhere. See what is using the space and what is safe to delete.">
+  <meta property="og:url" content="https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/">
+  <meta property="og:image" content="https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "What is System Data on Mac, and how do you reduce it?",
+      "description": "System Data on Mac covers caches, logs, snapshots and other files macOS does not sort elsewhere. See what is using the space and what is safe to delete.",
+      "url": "https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/",
+      "mainEntityOfPage": "https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/",
+      "image": "https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author",
+        "name": "Gustavo Costa",
+        "url": "https://github.com/guhcostan"
+      },
+      "about": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "mac-cleaner-cli",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "System Data on Mac",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a class="logo" href="../../"><img src="../../assets/icon-64.png" alt="" width="26" height="26">mac-cleaner-cli</a>
+    <div class="links">
+      <a href="../../#categories">What it cleans</a>
+      <a href="../../#guides">Guides</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="https://github.com/guhcostan/mac-cleaner-cli">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <p class="crumbs"><a href="../../">mac-cleaner-cli</a> / System Data on Mac</p>
+  <article>
+    <h1>What is System Data on Mac, and how do you reduce it?</h1>
+    <p class="byline">By <a href="https://github.com/guhcostan">Gustavo Costa</a>, author of mac-cleaner-cli · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+<p class="answer">System Data is the part of Mac storage that does not fit the other categories, such as caches, logs, temporary files and developer files. You cannot delete it as one item. Restart your Mac, measure the folders below, and clear only the ones that can be rebuilt.</p>
+
+<h2>Find what is using the space</h2>
+<p>macOS does not break System Data down in Storage settings, so measure the usual places from the terminal:</p>
+<pre><code>du -sh ~/Library/Caches ~/Library/Logs ~/Library/Developer 2>/dev/null
+du -sh ~/Library/Containers/* 2>/dev/null | sort -hr | head
+du -sh ~/Library/Application\ Support/* 2>/dev/null | sort -hr | head</code></pre>
+<p>If folders come back empty or with a permission error, give your terminal Full Disk Access in <strong>System Settings → Privacy &amp; Security</strong>.</p>
+
+<h2>What is safe to delete?</h2>
+<div class="table"><table>
+  <thead><tr><th scope="col">Location</th><th scope="col">What it is</th><th scope="col">Safe to delete?</th></tr></thead>
+  <tbody>
+    <tr><td><code>~/Library/Caches</code></td><td>App caches</td><td>Generally yes. Quit the apps first; they rebuild their cache</td></tr>
+    <tr><td><code>~/Library/Logs</code></td><td>App logs</td><td>Yes, unless you are investigating a problem</td></tr>
+    <tr><td><code>~/Library/Developer/Xcode/DerivedData</code></td><td>Xcode build files</td><td>Yes. See <a href="../clear-xcode-derived-data/">how to clear DerivedData</a></td></tr>
+    <tr><td><code>~/Library/Application Support/MobileSync/Backup</code></td><td>iPhone and iPad backups</td><td>Only backups you do not need</td></tr>
+    <tr><td><code>~/Library/Containers</code></td><td>Data of sandboxed apps, including Docker Desktop</td><td>No. Clear it from inside each app</td></tr>
+    <tr><td><code>/System</code>, <code>/private/var/vm</code></td><td>macOS itself and swap</td><td>No</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Do Time Machine snapshots count?</h2>
+<p>Usually you can leave them alone. <a href="https://support.apple.com/en-us/102154">Apple says</a> that Time Machine keeps local snapshots for about 24 hours, removes them when space is needed, and that your Mac counts the space they use as available. To list them:</p>
+<pre><code>tmutil listlocalsnapshots /</code></pre>
+<p>If you need them gone now, Apple’s method is to set Time Machine to back up manually, wait a few minutes, and then turn automatic backups on again. Local snapshots are your only way to roll back while the backup disk is disconnected, so check that you have a recent backup first.</p>
+
+<h2>Review it all in one place</h2>
+<p><a href="../../">mac-cleaner-cli</a> is a free, open-source tool that measures caches, logs, temporary files, developer files and more. This command only scans and deletes nothing:</p>
+<pre><code>npx mac-cleaner-cli scan</code></pre>
+<p>Run <code>npx mac-cleaner-cli</code> to select what to clean. It can also list local snapshots and delete them after a confirmation:</p>
+<pre><code>npx mac-cleaner-cli maintenance --timemachine --dry-run
+sudo npx mac-cleaner-cli maintenance --timemachine</code></pre>
+
+<h2>Common questions</h2>
+<h3>Why does System Data grow back?</h3>
+<p>Caches exist to make apps faster, so they return as you use your Mac. A lasting reduction comes from things that do not return by themselves, such as old device backups, unused Docker images and the data of apps you removed.</p>
+<h3>Is System Data the same as Other?</h3>
+<p>Mostly. Older versions of macOS showed a category called Other, and newer versions show System Data for much of the same content.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="bar">
+    <span>mac-cleaner-cli · MIT License</span>
+    <div class="links">
+      <a href="../../guides/mac-system-data-storage/">System Data</a>
+      <a href="../../guides/clear-xcode-derived-data/">Xcode DerivedData</a>
+      <a href="../../guides/free-up-disk-space-mac-terminal/">Terminal cleanup</a>
+      <a href="../../cleanmymac-alternative/">CleanMyMac alternative</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

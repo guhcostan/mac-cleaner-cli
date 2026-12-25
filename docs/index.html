@@ -3,82 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal</title>
-  <meta name="description" content="Free up disk space on macOS with one command. A free, open-source CleanMyMac alternative that removes caches, logs, Homebrew leftovers, Xcode DerivedData, and junk files. No subscription, no telemetry.">
+  <title>Mac Cleaner CLI: Free, Open-Source Mac Cleaner for Terminal</title>
+  <meta name="description" content="Clean your Mac from the terminal with one command: npx mac-cleaner-cli. Free and open source. Review caches, logs, Xcode and node_modules before deleting.">
   <link rel="canonical" href="https://guhcostan.github.io/mac-cleaner-cli/">
   <meta name="theme-color" content="#0b0e14">
-  <link rel="icon" href="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="robots" content="max-image-preview:large">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="mac-cleaner-cli">
-  <meta property="og:title" content="mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal">
-  <meta property="og:description" content="Free up disk space on macOS with a single command. No subscription. No telemetry. No bloatware.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/social-preview.png">
+  <meta property="og:title" content="Mac Cleaner CLI: Free, Open-Source Mac Cleaner for Terminal">
+  <meta property="og:description" content="Clean your Mac from the terminal with one command: npx mac-cleaner-cli. Free and open source. Review caches, logs, Xcode and node_modules before deleting.">
+  <meta property="og:image" content="https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="mac-cleaner-cli, a free macOS disk space cleaner">
   <meta property="og:url" content="https://guhcostan.github.io/mac-cleaner-cli/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal">
-  <meta name="twitter:description" content="Free up disk space on macOS with a single command. No subscription. No telemetry. No bloatware.">
+  <meta name="twitter:image" content="https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg">
+  <meta name="twitter:title" content="Mac Cleaner CLI: Free, Open-Source Mac Cleaner for Terminal">
+  <meta name="twitter:description" content="Clean your Mac from the terminal with one command: npx mac-cleaner-cli. Free and open source. Review caches, logs, Xcode and node_modules before deleting.">
 
   <!-- Structured data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "mac-cleaner-cli",
-        "operatingSystem": "macOS",
-        "applicationCategory": "UtilitiesApplication",
-        "description": "Free, open-source macOS CLI tool that frees up disk space by removing caches, logs, Homebrew leftovers, Xcode DerivedData, orphaned node_modules, and junk files.",
-        "url": "https://guhcostan.github.io/mac-cleaner-cli/",
-        "downloadUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
-        "installUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
-        "license": "https://opensource.org/licenses/MIT",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@type": "Person", "name": "Gustavo Costa", "url": "https://github.com/guhcostan" },
-        "sameAs": [
-          "https://github.com/guhcostan/mac-cleaner-cli",
-          "https://www.npmjs.com/package/mac-cleaner-cli"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://guhcostan.github.io/mac-cleaner-cli/#software",
+      "name": "mac-cleaner-cli",
+      "alternateName": "Mac Cleaner CLI",
+      "operatingSystem": "macOS",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Free, open-source macOS command-line tool that frees up disk space by removing caches, logs, Homebrew leftovers, Xcode DerivedData, stale node_modules and other junk files after you review them.",
+      "url": "https://guhcostan.github.io/mac-cleaner-cli/",
+      "image": "https://guhcostan.github.io/mac-cleaner-cli/assets/icon-512.png",
+      "screenshot": "https://guhcostan.github.io/mac-cleaner-cli/assets/menu-bar-app.webp",
+      "downloadUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
+      "installUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
+      "softwareRequirements": "Node.js 20.12 or newer",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is mac-cleaner-cli safe to use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is deleted without your explicit confirmation, every category has a clear safety rating, and risky categories are hidden unless you opt in. Protected system paths can never be deleted, and you can preview any operation with --dry-run. The code is fully open source under the MIT license, so you can audit exactly what it does." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it really free? What's the catch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "There is no catch. mac-cleaner-cli is MIT-licensed open source software with no subscription, no trial, no telemetry, and no upsells. It exists because paying $40+/year for disk cleanup felt wrong." }
-          },
-          {
-            "@type": "Question",
-            "name": "How is it different from CleanMyMac and similar apps?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It does the core job — reclaiming disk space from caches, logs, and developer junk — without a paid subscription, background daemons, or telemetry. Being a CLI, it is also fully scriptable: you can automate weekly cleanups with cron or CI using non-interactive commands." }
-          },
-          {
-            "@type": "Question",
-            "name": "What kind of files does it clean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "17 categories: user and system caches, logs, temporary files, Trash, browser caches, Homebrew cache, Docker leftovers, Xcode DerivedData and other development caches, orphaned node_modules, stale git worktrees, old downloads, iOS backups, mail attachments, unused language files, large files, duplicates, and orphaned launch agents." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install anything?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No permanent install is required — run 'npx mac-cleaner-cli' with Node.js 20 or newer and it just works. You can also install it globally with 'npm install -g mac-cleaner-cli'." }
-          },
-          {
-            "@type": "Question",
-            "name": "How much disk space can I expect to free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It depends on how you use your Mac. Developers commonly recover 10–30 GB from Xcode DerivedData, npm/yarn caches, Docker images, and orphaned node_modules alone. Regular users typically free several gigabytes of caches, logs, and forgotten files." }
-          }
-        ]
+      "author": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author"
+      },
+      "sameAs": [
+        "https://github.com/guhcostan/mac-cleaner-cli",
+        "https://www.npmjs.com/package/mac-cleaner-cli"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "mac-cleaner-cli",
+      "codeRepository": "https://github.com/guhcostan/mac-cleaner-cli",
+      "programmingLanguage": "TypeScript",
+      "runtimePlatform": "Node.js",
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#software"
+      },
+      "author": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author",
+      "name": "Gustavo Costa",
+      "url": "https://github.com/guhcostan"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is mac-cleaner-cli safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you review what you select. It shows every category and its size before deleting, asks for confirmation, hides risky categories unless you opt in, and refuses to delete protected system paths. Add --dry-run to preview a cleanup without deleting anything. Deletion is permanent by default: files do not go to the Trash unless you turn on backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is mac-cleaner-cli really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is open source under the MIT license, with no subscription, trial, account or telemetry. Donations through Ko-fi are optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best free alternative to CleanMyMac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what you need. mac-cleaner-cli is a good fit if you want free, open-source disk cleanup in the terminal or on a schedule, with a review step before anything is deleted. It does not do malware scanning. If you want a polished app with support and protection features, CleanMyMac is the paid option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What files does mac-cleaner-cli clean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "App and browser caches, logs, temporary files, the Trash, Xcode DerivedData, npm, Yarn, pnpm, pip, CocoaPods, Gradle and Cargo caches, stale node_modules, Rust target folders, Homebrew leftovers, unused Docker images and orphaned launch agents. Old downloads, iOS backups, mail attachments, large files and duplicates are opt-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Run npx mac-cleaner-cli with Node.js 20.12 or newer. To keep it installed, use npm install -g mac-cleaner-cli. The menu bar app does not need Node.js."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much disk space can I free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what is on your Mac, so measure it first: npx mac-cleaner-cli scan lists the size of every category without deleting anything. On developer machines, the largest items are usually Xcode DerivedData, Docker images, package manager caches and node_modules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I clean my Mac automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use npx mac-cleaner-cli clean --categories trash,browser-cache --yes in a scheduled script, or install the free menu bar app, which cleans the categories you choose once a day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does mac-cleaner-cli work on Apple Silicon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The CLI runs on Apple Silicon and Intel Macs with Node.js 20.12 or newer, and the menu bar app has a build for each."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <style>
@@ -266,6 +338,12 @@
       overflow-x: auto; white-space: pre;
     }
 
+    .shot { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; }
+    a.card { display: block; color: var(--text); }
+    a.card:hover { text-decoration: none; }
+    a.card h3 { margin-top: 0; }
+    .more { text-align: center; margin-top: 24px; }
+
     /* Comparison */
     .compare { max-width: 720px; margin: 0 auto; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .compare table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
@@ -287,6 +365,7 @@
       cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15.5px;
       list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
+    .faq summary h3 { font: inherit; }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after { content: "+"; color: var(--text-dim); font-size: 20px; font-weight: 400; flex-shrink: 0; }
     .faq details[open] summary::after { content: "–"; }
@@ -332,13 +411,14 @@
 <nav>
   <div class="container nav-inner">
     <a class="logo" href="#">
-      <img src="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/icon.png" alt="">
+      <img src="assets/icon-64.png" alt="" width="26" height="26">
       mac-cleaner-cli
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#categories">What it cleans</a>
       <a href="#automation">Automation</a>
+      <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
       <a href="https://www.npmjs.com/package/mac-cleaner-cli">npm</a>
       <a class="btn-star" href="https://github.com/guhcostan/mac-cleaner-cli">★ Star on GitHub</a>
@@ -348,10 +428,11 @@
 
 <header class="hero">
   <div class="container">
-    <h1>Your Mac is full of junk.<br><span class="accent">One command</span> cleans it.</h1>
+    <h1>Mac Cleaner CLI<br><span class="accent">Free, open source, one command.</span></h1>
     <p class="sub">
-      A free, open-source CLI that frees up gigabytes of disk space — caches, logs,
-      Homebrew leftovers, Xcode DerivedData, orphaned node_modules, and more.
+      mac-cleaner-cli is a macOS command-line tool that finds caches, logs, Homebrew leftovers,
+      Xcode DerivedData and stale node_modules, shows how much space each one uses, and deletes
+      only what you select.
     </p>
     <div class="promise">
       <span>No subscription</span>
@@ -365,7 +446,7 @@
       <code id="install-cmd">npx mac-cleaner-cli</code>
       <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
     </div>
-    <p class="hint">Requires Node.js ≥ 20 · macOS only · nothing is deleted without your confirmation</p>
+    <p class="hint">Requires Node.js 20.12 or newer · macOS only · you review everything before it is deleted</p>
     <div class="badges">
       <a href="https://www.npmjs.com/package/mac-cleaner-cli"><img src="https://img.shields.io/npm/v/mac-cleaner-cli?style=flat-square&color=2ea043&label=npm" alt="npm version"></a>
       <a href="https://www.npmjs.com/package/mac-cleaner-cli"><img src="https://img.shields.io/npm/dm/mac-cleaner-cli?style=flat-square&color=2ea043" alt="npm downloads"></a>
@@ -434,12 +515,12 @@
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
         <h3>App uninstaller</h3>
-        <p>Remove applications completely — preferences, caches, launch agents, and support files included. No leftovers.</p>
+        <p>Remove applications completely — preferences, caches, and support files included.</p>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
         <h3>Maintenance tasks</h3>
-        <p>Flush DNS, free purgeable space, and delete local Time Machine snapshots that can silently eat hundreds of gigabytes.</p>
+        <p>Flush the DNS cache and delete local Time Machine snapshots, with a preview and a confirmation first.</p>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
@@ -459,18 +540,19 @@
   <div class="container">
     <div class="section-head">
       <h2>What it cleans</h2>
-      <p>17 categories of junk, each with a clear safety rating.</p>
+      <p>Each category has a safety rating, and the risky ones stay hidden until you opt in.</p>
     </div>
     <div class="cat-grid">
       <div class="cat"><span class="safety safe"></span>Temporary Files</div>
       <div class="cat"><span class="safety safe"></span>Trash</div>
       <div class="cat"><span class="safety safe"></span>Browser Cache</div>
-      <div class="cat"><span class="safety safe"></span>Homebrew Cache</div>
-      <div class="cat"><span class="safety safe"></span>Docker (unused images)</div>
+      <div class="cat"><span class="safety moderate"></span>Homebrew Cache</div>
+      <div class="cat"><span class="safety moderate"></span>Docker (unused images)</div>
       <div class="cat"><span class="safety moderate"></span>User Cache Files</div>
       <div class="cat"><span class="safety moderate"></span>System Log Files</div>
       <div class="cat"><span class="safety moderate"></span>Development Cache</div>
-      <div class="cat"><span class="safety moderate"></span>Orphaned node_modules</div>
+      <div class="cat"><span class="safety moderate"></span>Stale node_modules</div>
+      <div class="cat"><span class="safety moderate"></span>Rust target folders</div>
       <div class="cat"><span class="safety risky"></span>Stale git worktrees</div>
       <div class="cat"><span class="safety moderate"></span>Orphaned Launch Agents</div>
       <div class="cat"><span class="safety risky"></span>Old Downloads</div>
@@ -479,6 +561,9 @@
       <div class="cat"><span class="safety risky"></span>Language Files</div>
       <div class="cat"><span class="safety risky"></span>Large Files (review)</div>
       <div class="cat"><span class="safety risky"></span>Duplicate Files</div>
+      <div class="cat"><span class="safety risky"></span>Xcode Archives</div>
+      <div class="cat"><span class="safety risky"></span>Node build output</div>
+      <div class="cat"><span class="safety risky"></span>Go build output</div>
     </div>
     <div class="legend">
       <span><span class="safety safe"></span>Safe — selected freely</span>
@@ -516,60 +601,110 @@
   </div>
 </section>
 
-<section class="alt">
+<section id="app">
+  <div class="container split">
+    <div>
+      <h2>Prefer an app? There is a free menu bar version.</h2>
+      <p class="lead">
+        Mac Cleaner for the menu bar uses the same scanners as the CLI and can clean
+        automatically once a day, at the time you pick.
+      </p>
+      <ul>
+        <li>Risky categories are never cleaned unattended</li>
+        <li>Deep Clean shows what it found and asks before deleting</li>
+        <li>History shows the space freed by every run</li>
+        <li>Install with <code>npx mac-cleaner-cli app install</code></li>
+      </ul>
+    </div>
+    <img class="shot" src="assets/menu-bar-app.webp" width="1040" height="875" loading="lazy" alt="Mac Cleaner menu bar app showing space freed, disk usage, the last run and the next automatic clean">
+  </div>
+</section>
+
+<section id="compare" class="alt">
   <div class="container">
     <div class="section-head">
       <h2>A free alternative to paid Mac cleaners</h2>
-      <p>Apps like CleanMyMac charge $40+ per year for what your terminal can do for free.</p>
+      <p>CleanMyMac costs about $40 per year for one Mac. mac-cleaner-cli covers the disk cleanup part for free.</p>
     </div>
     <div class="compare">
       <table>
         <thead>
-          <tr><th></th><th>mac-cleaner-cli</th><th>Paid cleaner apps</th></tr>
+          <tr><th scope="col">Feature</th><th scope="col">mac-cleaner-cli</th><th scope="col">CleanMyMac</th></tr>
         </thead>
         <tbody>
-          <tr><td>Price</td><td class="yes">Free forever</td><td class="no">$40+/year</td></tr>
-          <tr><td>Open source</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Telemetry &amp; upsells</td><td class="yes">None</td><td class="no">Built in</td></tr>
-          <tr><td>Scriptable / automatable</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Runs in your terminal</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Background daemons</td><td class="yes">None</td><td class="no">Always running</td></tr>
+          <tr><td>Price</td><td class="yes">Free</td><td>About $40/year for one Mac</td></tr>
+          <tr><td>Source code</td><td class="yes">Open source (MIT)</td><td>Closed source</td></tr>
+          <tr><td>Usage analytics</td><td class="yes">None</td><td>On by default in the website version, can be turned off</td></tr>
+          <tr><td>Interface</td><td>Terminal, plus an optional menu bar app</td><td>Mac app</td></tr>
+          <tr><td>JSON output for scripts</td><td class="yes">Yes</td><td>Not advertised</td></tr>
         </tbody>
       </table>
+    </div>
+    <p class="more"><a href="cleanmymac-alternative/">Full comparison: mac-cleaner-cli, CleanMyMac, DaisyDisk and Mole</a></p>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="container">
+    <div class="section-head">
+      <h2>Mac disk space guides</h2>
+      <p>What takes up the space, what is safe to delete, and the commands to do it by hand.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="guides/mac-system-data-storage/">
+        <h3>What is System Data on Mac, and how to reduce it</h3>
+        <p>Find what is behind the grey bar in Storage settings, including Time Machine snapshots.</p>
+      </a>
+      <a class="card" href="guides/clear-xcode-derived-data/">
+        <h3>How to clear Xcode DerivedData</h3>
+        <p>Delete it safely, and know why the Archives folder next to it is different.</p>
+      </a>
+      <a class="card" href="guides/free-up-disk-space-mac-terminal/">
+        <h3>Free up disk space on Mac from the terminal</h3>
+        <p>Commands for npm, node_modules, Homebrew, Docker and app caches.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="alt">
   <div class="container">
     <div class="section-head">
       <h2>Frequently asked questions</h2>
       <p>Everything you might want to know before running it.</p>
     </div>
     <div class="faq">
-      <details>
-        <summary>Is mac-cleaner-cli safe to use?</summary>
-        <div class="answer">Yes. Nothing is deleted without your explicit confirmation, every category has a clear safety rating, and risky categories are hidden unless you opt in. Protected system paths can never be deleted, and you can preview any operation with <code>--dry-run</code>. The code is fully open source under the MIT license, so you can audit exactly what it does.</div>
+      <details open>
+        <summary><h3>Is mac-cleaner-cli safe to use?</h3></summary>
+        <div class="answer">Yes, if you review what you select. It shows every category and its size before deleting, asks for confirmation, hides risky categories unless you opt in, and refuses to delete protected system paths. Add <code>--dry-run</code> to preview a cleanup without deleting anything. Deletion is permanent by default: files do not go to the Trash unless you turn on backups.</div>
       </details>
       <details>
-        <summary>Is it really free? What's the catch?</summary>
-        <div class="answer">There is no catch. mac-cleaner-cli is MIT-licensed open source software with no subscription, no trial, no telemetry, and no upsells. It exists because paying $40+/year for disk cleanup felt wrong.</div>
+        <summary><h3>Is mac-cleaner-cli really free?</h3></summary>
+        <div class="answer">Yes. It is open source under the MIT license, with no subscription, trial, account or telemetry. Donations through Ko-fi are optional.</div>
       </details>
       <details>
-        <summary>How is it different from CleanMyMac and similar apps?</summary>
-        <div class="answer">It does the core job — reclaiming disk space from caches, logs, and developer junk — without a paid subscription, background daemons, or telemetry. Being a CLI, it is also fully scriptable: you can automate weekly cleanups with cron or CI using non-interactive commands.</div>
+        <summary><h3>What is the best free alternative to CleanMyMac?</h3></summary>
+        <div class="answer">It depends on what you need. mac-cleaner-cli is a good fit if you want free, open-source disk cleanup in the terminal or on a schedule, with a review step before anything is deleted. It does not do malware scanning. If you want a polished app with support and protection features, CleanMyMac is the paid option.</div>
       </details>
       <details>
-        <summary>What kind of files does it clean?</summary>
-        <div class="answer">17 categories: user and system caches, logs, temporary files, Trash, browser caches, Homebrew cache, Docker leftovers, Xcode DerivedData and other development caches, orphaned node_modules, stale git worktrees, old downloads, iOS backups, mail attachments, unused language files, large files, duplicates, and orphaned launch agents.</div>
+        <summary><h3>What files does mac-cleaner-cli clean?</h3></summary>
+        <div class="answer">App and browser caches, logs, temporary files, the Trash, Xcode DerivedData, npm, Yarn, pnpm, pip, CocoaPods, Gradle and Cargo caches, stale node_modules, Rust target folders, Homebrew leftovers, unused Docker images and orphaned launch agents. Old downloads, iOS backups, mail attachments, large files and duplicates are opt-in.</div>
       </details>
       <details>
-        <summary>Do I need to install anything?</summary>
-        <div class="answer">No permanent install is required — run <code>npx mac-cleaner-cli</code> with Node.js 20 or newer and it just works. You can also install it globally with <code>npm install -g mac-cleaner-cli</code>.</div>
+        <summary><h3>Do I need to install anything?</h3></summary>
+        <div class="answer">No. Run <code>npx mac-cleaner-cli</code> with Node.js 20.12 or newer. To keep it installed, use <code>npm install -g mac-cleaner-cli</code>. The menu bar app does not need Node.js.</div>
       </details>
       <details>
-        <summary>How much disk space can I expect to free?</summary>
-        <div class="answer">It depends on how you use your Mac. Developers commonly recover 10–30 GB from Xcode DerivedData, npm/yarn caches, Docker images, and orphaned node_modules alone. Regular users typically free several gigabytes of caches, logs, and forgotten files.</div>
+        <summary><h3>How much disk space can I free?</h3></summary>
+        <div class="answer">It depends on what is on your Mac, so measure it first: <code>npx mac-cleaner-cli scan</code> lists the size of every category without deleting anything. On developer machines, the largest items are usually Xcode DerivedData, Docker images, package manager caches and node_modules.</div>
+      </details>
+      <details>
+        <summary><h3>Can I clean my Mac automatically?</h3></summary>
+        <div class="answer">Yes. Use <code>npx mac-cleaner-cli clean --categories trash,browser-cache --yes</code> in a scheduled script, or install the free menu bar app, which cleans the categories you choose once a day.</div>
+      </details>
+      <details>
+        <summary><h3>Does mac-cleaner-cli work on Apple Silicon?</h3></summary>
+        <div class="answer">Yes. The CLI runs on Apple Silicon and Intel Macs with Node.js 20.12 or newer, and the menu bar app has a build for each.</div>
       </details>
     </div>
   </div>
@@ -579,7 +714,7 @@
   <div class="container">
     <div class="section-head" style="margin-bottom:0">
       <h2>Reclaim your disk space now</h2>
-      <p>One command. No install. Gigabytes back in minutes.</p>
+      <p>One command, no install, and you choose what goes.</p>
     </div>
     <div class="install-box">
       <span class="prompt">$</span>
@@ -600,6 +735,7 @@
       <a href="https://github.com/guhcostan">@guhcostan</a>
     </div>
     <div class="footer-links">
+      <a href="cleanmymac-alternative/">CleanMyMac alternative</a>
       <a href="https://github.com/guhcostan/mac-cleaner-cli">GitHub</a>
       <a href="https://www.npmjs.com/package/mac-cleaner-cli">npm</a>
       <a href="https://github.com/guhcostan/mac-cleaner-cli/issues">Issues</a>

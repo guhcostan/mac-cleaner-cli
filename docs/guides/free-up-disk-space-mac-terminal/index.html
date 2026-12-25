@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Up Disk Space on Mac From the Terminal: Safe Commands</title>
+  <meta name="description" content="Terminal commands to free up disk space on a Mac: find large folders and clean npm, node_modules, Homebrew, Docker, Xcode and app caches.">
+  <link rel="canonical" href="https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mac-cleaner-cli">
+  <meta property="og:title" content="Free Up Disk Space on Mac From the Terminal: Safe Commands">
+  <meta property="og:description" content="Terminal commands to free up disk space on a Mac: find large folders and clean npm, node_modules, Homebrew, Docker, Xcode and app caches.">
+  <meta property="og:url" content="https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/">
+  <meta property="og:image" content="https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to free up disk space on Mac from the terminal",
+      "description": "Terminal commands to free up disk space on a Mac: find large folders and clean npm, node_modules, Homebrew, Docker, Xcode and app caches.",
+      "url": "https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/",
+      "mainEntityOfPage": "https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/",
+      "image": "https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author",
+        "name": "Gustavo Costa",
+        "url": "https://github.com/guhcostan"
+      },
+      "about": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "mac-cleaner-cli",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free up disk space from the terminal",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a class="logo" href="../../"><img src="../../assets/icon-64.png" alt="" width="26" height="26">mac-cleaner-cli</a>
+    <div class="links">
+      <a href="../../#categories">What it cleans</a>
+      <a href="../../#guides">Guides</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="https://github.com/guhcostan/mac-cleaner-cli">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <p class="crumbs"><a href="../../">mac-cleaner-cli</a> / Free up disk space from the terminal</p>
+  <article>
+    <h1>How to free up disk space on Mac from the terminal</h1>
+    <p class="byline">By <a href="https://github.com/guhcostan">Gustavo Costa</a>, author of mac-cleaner-cli · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+<p class="answer">Measure first with <code>du -sh ~/* ~/Library/* 2&gt;/dev/null | sort -hr | head -20</code>. Then clear what can be downloaded or rebuilt: package manager caches, stale <code>node_modules</code>, Homebrew leftovers, unused Docker images and Xcode DerivedData.</p>
+
+<h2>Commands by tool</h2>
+<div class="table"><table>
+  <thead><tr><th scope="col">What</th><th scope="col">Command</th><th scope="col">What you lose</th></tr></thead>
+  <tbody>
+    <tr><td>npm cache</td><td><code>npm cache clean --force</code></td><td>Packages download again</td></tr>
+    <tr><td>pnpm store</td><td><code>pnpm store prune</code></td><td>Only packages no project uses</td></tr>
+    <tr><td>pip cache</td><td><code>pip cache purge</code></td><td>Packages download again</td></tr>
+    <tr><td>Homebrew</td><td><code>brew cleanup --prune=all</code></td><td>Cached downloads and old formula versions</td></tr>
+    <tr><td>Docker</td><td><code>docker image prune -a</code></td><td>Images no container uses; you pull or build them again</td></tr>
+    <tr><td>Docker build cache</td><td><code>docker builder prune</code></td><td>The next build is slower</td></tr>
+    <tr><td>Xcode</td><td><code>rm -rf ~/Library/Developer/Xcode/DerivedData/*</code></td><td>The next build is slower. <a href="../clear-xcode-derived-data/">Details</a></td></tr>
+    <tr><td>Simulators</td><td><code>xcrun simctl delete unavailable</code></td><td>Simulators for runtimes you no longer have</td></tr>
+  </tbody>
+</table></div>
+<p class="warn">Be careful with <code>docker system prune --volumes</code> and <code>docker volume prune</code>. Volumes can hold database data that you cannot download again.</p>
+
+<h2>Find old node_modules folders</h2>
+<p>This lists every <code>node_modules</code> folder under <code>~/Projects</code> with its size, largest first. Change the path to where you keep your code:</p>
+<pre><code>find ~/Projects -name node_modules -type d -prune -exec du -sh {} + | sort -hr</code></pre>
+<p>Delete the ones in projects you are not working on. <code>npm install</code> brings them back.</p>
+
+<h2>Find large files</h2>
+<pre><code>find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -20</code></pre>
+
+<h2>Do it with one command</h2>
+<p><a href="../../">mac-cleaner-cli</a> is a free, open-source tool that checks all of these places at once, shows the size of each, and deletes only what you select. It never touches Docker volumes.</p>
+<pre><code># See what can be cleaned, delete nothing
+npx mac-cleaner-cli scan
+
+# Choose what to clean
+npx mac-cleaner-cli</code></pre>
+<p>For a script or a scheduled job, name the categories and preview them first:</p>
+<pre><code>npx mac-cleaner-cli clean --categories browser-cache,homebrew --dry-run
+npx mac-cleaner-cli clean --categories browser-cache,homebrew --yes</code></pre>
+
+<h2>Common questions</h2>
+<h3>Does rm move files to the Trash?</h3>
+<p>No. <code>rm</code> deletes permanently, and so does mac-cleaner-cli unless you turn on its backups. Check the path and the size before you run either.</p>
+<h3>Why did free space not change after deleting files?</h3>
+<p>The files may still be in the Trash, be open in a running app, or be kept by a Time Machine local snapshot. See <a href="../mac-system-data-storage/">what System Data is</a>.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="bar">
+    <span>mac-cleaner-cli · MIT License</span>
+    <div class="links">
+      <a href="../../guides/mac-system-data-storage/">System Data</a>
+      <a href="../../guides/clear-xcode-derived-data/">Xcode DerivedData</a>
+      <a href="../../guides/free-up-disk-space-mac-terminal/">Terminal cleanup</a>
+      <a href="../../cleanmymac-alternative/">CleanMyMac alternative</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
