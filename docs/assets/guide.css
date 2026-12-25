@@ -1,0 +1,36 @@
+:root {
+  --bg: #0b0e14; --surface: #151a25; --border: #232a3a; --text: #e6e9f0;
+  --text-dim: #a3abbd; --accent: #34d399; --yellow: #fbbf24;
+  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+nav, footer { border-bottom: 1px solid var(--border); }
+footer { border-bottom: 0; border-top: 1px solid var(--border); margin-top: 72px; }
+.bar { max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; font-size: 14px; }
+.bar a { color: var(--text-dim); text-decoration: none; }
+.bar a:hover { color: var(--text); }
+.bar .logo { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 700; color: var(--text); }
+.bar .logo img { border-radius: 6px; }
+.links { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 24px 0; }
+.crumbs { font-size: 14px; color: var(--text-dim); }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 14px 0 12px; }
+.byline { color: var(--text-dim); font-size: 14px; }
+h2 { font-size: 25px; line-height: 1.25; letter-spacing: -0.01em; margin: 44px 0 12px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol, pre, .table { margin: 0 0 16px; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 7px; }
+.answer { margin: 26px 0; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; font-size: 17px; }
+.warn { padding: 14px 18px; border: 1px solid var(--yellow); border-radius: 10px; }
+code { font-family: var(--mono); font-size: 0.87em; background: var(--surface); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: 13.5px; overflow-wrap: normal; }
+.table { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+thead { background: var(--surface); }
+tbody tr { border-top: 1px solid var(--border); }

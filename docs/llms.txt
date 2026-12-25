@@ -1,0 +1,23 @@
+# mac-cleaner-cli
+
+> Free, open-source (MIT) macOS command-line tool that frees up disk space. It scans caches, logs, Xcode DerivedData, node_modules, Homebrew and Docker leftovers, shows sizes, and deletes only what the user selects. Run it with `npx mac-cleaner-cli`.
+
+- Requirements: macOS and Node.js 20.12 or newer. An optional menu bar app works without Node.js.
+- Scan without deleting: `npx mac-cleaner-cli scan` (add `--json` for machine-readable output).
+- Preview a cleanup: `npx mac-cleaner-cli clean --categories dev-cache --dry-run`.
+- Clean without prompts: `npx mac-cleaner-cli clean --categories trash,browser-cache --yes`. Deletion is permanent unless backups are enabled, so ask the user before running it.
+- Risky categories (downloads, iOS backups, Xcode Archives, duplicates, large files) are skipped unless `--risky` (interactive) or `--unsafe` (`clean`) is passed. Docker volumes are never touched.
+- No telemetry, no account, no subscription.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/README.md): all commands, categories, configuration and JSON output
+- [Changelog](https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/CHANGELOG.md)
+- [npm package](https://www.npmjs.com/package/mac-cleaner-cli)
+
+## Guides
+
+- [What System Data is on Mac](https://guhcostan.github.io/mac-cleaner-cli/guides/mac-system-data-storage/)
+- [How to clear Xcode DerivedData](https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/)
+- [Free up disk space from the terminal](https://guhcostan.github.io/mac-cleaner-cli/guides/free-up-disk-space-mac-terminal/)
+- [CleanMyMac alternatives compared](https://guhcostan.github.io/mac-cleaner-cli/cleanmymac-alternative/)

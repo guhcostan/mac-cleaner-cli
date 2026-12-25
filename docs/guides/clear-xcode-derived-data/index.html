@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Clear Xcode DerivedData Safely (and What to Keep)</title>
+  <meta name="description" content="Delete Xcode DerivedData from the terminal or Xcode, check its size first, and avoid deleting Archives, which cannot be rebuilt.">
+  <link rel="canonical" href="https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mac-cleaner-cli">
+  <meta property="og:title" content="How to Clear Xcode DerivedData Safely (and What to Keep)">
+  <meta property="og:description" content="Delete Xcode DerivedData from the terminal or Xcode, check its size first, and avoid deleting Archives, which cannot be rebuilt.">
+  <meta property="og:url" content="https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/">
+  <meta property="og:image" content="https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to clear Xcode DerivedData",
+      "description": "Delete Xcode DerivedData from the terminal or Xcode, check its size first, and avoid deleting Archives, which cannot be rebuilt.",
+      "url": "https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/",
+      "mainEntityOfPage": "https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/",
+      "image": "https://guhcostan.github.io/mac-cleaner-cli/assets/social-preview.jpg",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#author",
+        "name": "Gustavo Costa",
+        "url": "https://github.com/guhcostan"
+      },
+      "about": {
+        "@id": "https://guhcostan.github.io/mac-cleaner-cli/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "mac-cleaner-cli",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Clear Xcode DerivedData",
+          "item": "https://guhcostan.github.io/mac-cleaner-cli/guides/clear-xcode-derived-data/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a class="logo" href="../../"><img src="../../assets/icon-64.png" alt="" width="26" height="26">mac-cleaner-cli</a>
+    <div class="links">
+      <a href="../../#categories">What it cleans</a>
+      <a href="../../#guides">Guides</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="https://github.com/guhcostan/mac-cleaner-cli">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <p class="crumbs"><a href="../../">mac-cleaner-cli</a> / Clear Xcode DerivedData</p>
+  <article>
+    <h1>How to clear Xcode DerivedData</h1>
+    <p class="byline">By <a href="https://github.com/guhcostan">Gustavo Costa</a>, author of mac-cleaner-cli · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+<p class="answer">Quit Xcode, then run <code>rm -rf ~/Library/Developer/Xcode/DerivedData/*</code>. This is safe: DerivedData holds build products and indexes that Xcode creates again. The next build of each project will be slower.</p>
+
+<h2>Check the size first</h2>
+<pre><code>du -sh ~/Library/Developer/Xcode/DerivedData</code></pre>
+<p>To see which projects use the most space:</p>
+<pre><code>du -sh ~/Library/Developer/Xcode/DerivedData/* | sort -hr | head</code></pre>
+<p>If you moved DerivedData, its current path is in <strong>Xcode → Settings → Locations</strong>.</p>
+
+<h2>Delete DerivedData for one project</h2>
+<p>Each project has its own folder, named after the project plus a random suffix. Delete only that folder if you are fixing a broken build and want to keep the other caches:</p>
+<pre><code>rm -rf ~/Library/Developer/Xcode/DerivedData/MyApp-*</code></pre>
+
+<h2>Do not delete Archives by mistake</h2>
+<p class="warn"><code>~/Library/Developer/Xcode/Archives</code> is a different folder. It holds the builds you archived for release and their dSYM files, which you need to read crash reports from versions already shipped. Xcode cannot rebuild them.</p>
+
+<h2>Which Xcode folders are safe to delete?</h2>
+<div class="table"><table>
+  <thead><tr><th scope="col">Folder in ~/Library/Developer</th><th scope="col">What it is</th><th scope="col">Safe to delete?</th></tr></thead>
+  <tbody>
+    <tr><td><code>Xcode/DerivedData</code></td><td>Build products and indexes</td><td>Yes, Xcode rebuilds it</td></tr>
+    <tr><td><code>Xcode/iOS DeviceSupport</code></td><td>Debug symbols for devices you connected</td><td>Yes, copied again when you connect a device with that iOS version</td></tr>
+    <tr><td><code>CoreSimulator/Devices</code></td><td>Simulators and the data of their apps</td><td>Use <code>xcrun simctl delete unavailable</code> instead of deleting by hand</td></tr>
+    <tr><td><code>Xcode/Archives</code></td><td>Release builds and dSYMs</td><td>No, unless you no longer support those versions</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Clear it with mac-cleaner-cli</h2>
+<p><a href="../../">mac-cleaner-cli</a> is a free, open-source tool that lists DerivedData per project, next to npm, CocoaPods, Gradle and other development caches, so you can pick what to remove:</p>
+<pre><code>npx mac-cleaner-cli</code></pre>
+<p>Press <code>→</code> on <strong>Development Cache</strong> to choose individual projects. To preview the whole category without deleting anything:</p>
+<pre><code>npx mac-cleaner-cli clean --categories dev-cache --dry-run</code></pre>
+<p>Since version 1.5.0, Xcode Archives are a separate category that is hidden unless you pass <code>--risky</code>.</p>
+
+<h2>Common questions</h2>
+<h3>Will clearing DerivedData delete my code?</h3>
+<p>No. Your source code, project settings and signing certificates are stored elsewhere.</p>
+<h3>How often should I clear it?</h3>
+<p>Only when you need the space or a build behaves strangely. Clearing it on a schedule makes your builds slower for no benefit.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="bar">
+    <span>mac-cleaner-cli · MIT License</span>
+    <div class="links">
+      <a href="../../guides/mac-system-data-storage/">System Data</a>
+      <a href="../../guides/clear-xcode-derived-data/">Xcode DerivedData</a>
+      <a href="../../guides/free-up-disk-space-mac-terminal/">Terminal cleanup</a>
+      <a href="../../cleanmymac-alternative/">CleanMyMac alternative</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
