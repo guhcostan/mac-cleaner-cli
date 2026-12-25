@@ -139,7 +139,7 @@ See the [full comparison](https://guhcostan.github.io/mac-cleaner-cli/cleanmymac
 | Category | What it cleans |
 |----------|---------------|
 | `trash` | Files in the Trash bin |
-| `temp-files` | Temporary files in /tmp and /var/folders |
+| `temp-files` | Temporary files in /tmp and /var/folders, untouched for 24 hours |
 | `browser-cache` | Chrome, Safari, Firefox, Arc cache |
 
 ### 🟡 Moderate (generally safe)
@@ -147,7 +147,7 @@ See the [full comparison](https://guhcostan.github.io/mac-cleaner-cli/cleanmymac
 | Category | What it cleans |
 |----------|---------------|
 | `system-cache` | Application caches in ~/Library/Caches |
-| `system-logs` | System and application logs |
+| `system-logs` | Application logs in ~/Library/Logs |
 | `dev-cache` | npm, yarn, pip, Xcode DerivedData, CocoaPods |
 | `node-modules` | Stale dependencies beside `package.json` (moderate) |
 | `rust-artifacts` | `target` beside `Cargo.toml` (moderate) |
@@ -166,11 +166,12 @@ See the [full comparison](https://guhcostan.github.io/mac-cleaner-cli/cleanmymac
 
 | Category | What it cleans |
 |----------|---------------|
-| `downloads` | Downloads older than 30 days |
+| `downloads` | Downloads older than 30 days (`downloadsDaysOld`) |
+| `xcode-archives` | Archived app builds and their dSYMs — **cannot be regenerated** |
 | `ios-backups` | iPhone and iPad backup files |
 | `mail-attachments` | Downloaded email attachments |
 | `duplicates` | Duplicate files (keeps newest) |
-| `large-files` | Files larger than 500MB |
+| `large-files` | Files larger than 500MB (`largeFilesMinSize`, in bytes) |
 | `language-files` | Unused language localizations — **breaks the app's code signature** |
 | `git-worktrees` | Stale or orphaned git worktrees (agents, feature checkouts) |
 
@@ -348,7 +349,7 @@ Two honest caveats:
 
 - **Moving does not free disk space.** The files still occupy the same volume.
   Space is only reclaimed by `backup --clean`, which deletes backups older than
-  7 days permanently.
+  7 days permanently (`backupRetentionDays`).
 - **Docker and Homebrew cannot be backed up.** Their cleanup is performed by the
   external tool (`docker system prune`, `brew cleanup`), so there is no file for
   us to move. The CLI warns you before proceeding when these are selected.

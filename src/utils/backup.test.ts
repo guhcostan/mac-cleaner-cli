@@ -2,11 +2,12 @@
 const { fixtureHome } = vi.hoisted(() => ({ fixtureHome: `/private/tmp/mac-cleaner-backup-${process.pid}` }));
 vi.mock('os', async (original) => ({ ...await original<typeof import('os')>(), homedir: () => fixtureHome }));
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { mkdir, mkdtemp, rm, writeFile, readFile } from 'fs/promises';
+import { mkdir, mkdtemp, rm, writeFile, readFile, utimes } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { tmpdir, homedir } from 'os';
 import * as backup from './backup.js';
+import { clearConfigCache, saveConfig } from './config.js';
 
 describe('backup utilities', () => {
   const testBackupDir = join(tmpdir(), 'mac-cleaner-backup-test-' + Date.now());
@@ -48,6 +49,43 @@ describe('backup utilities', () => {
       const cleaned = await backup.cleanOldBackups();
       expect(typeof cleaned).toBe('number');
     });
+  });
+
+  it('cleanOldBackups honours backupRetentionDays', async () => {
+    const dir = await backup.ensureBackupDir();
+    const tenDaysAgo = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000);
+    await utimes(dir, tenDaysAgo, tenDaysAgo);
+    try {
+      await saveConfig({ backupRetentionDays: 30 });
+      await backup.cleanOldBackups();
+      expect(existsSync(dir)).toBe(true);
+
+      await saveConfig({ backupRetentionDays: 5 });
+      await backup.cleanOldBackups();
+      expect(existsSync(dir)).toBe(false);
+    } finally {
+      await rm(join(homedir(), '.maccleanerrc'), { force: true });
+      clearConfigCache();
+    }
+  });
+
+  it('restoreBackup never overwrites a file that exists again', async () => {
+    const dir = await backup.ensureBackupDir();
+    const saved = join(dir, 'HOME', 'restore-conflict', 'notes.txt');
+    const current = join(homedir(), 'restore-conflict', 'notes.txt');
+    await mkdir(join(saved, '..'), { recursive: true });
+    await mkdir(join(current, '..'), { recursive: true });
+    await writeFile(saved, 'old');
+    await writeFile(current, 'new');
+
+    const result = await backup.restoreBackup(dir);
+
+    expect(result).toMatchObject({ success: 0, failed: 1 });
+    expect(result.errors[0]).toContain('already exists');
+    expect(await readFile(current, 'utf-8')).toBe('new');
+    expect(await readFile(saved, 'utf-8')).toBe('old');
+    await rm(dir, { recursive: true, force: true });
+    await rm(join(current, '..'), { recursive: true, force: true });
   });
 
   describe('backupItem / backupItems (round-trip real)', () => {

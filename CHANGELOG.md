@@ -6,7 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+### Fixed
+- **Xcode Archives are no longer deleted as "Development Cache"**, so `clean --all --yes` can't take them. They hold released builds and dSYMs that cannot be regenerated, and now have their own risky category, `xcode-archives`, reviewed one by one
+- Temp files, and folders with anything inside, are left alone until untouched for 24 hours. The desktop app keeps using its own setting for automatic runs
+- `downloadsDaysOld`, `largeFilesMinSize` and `backupRetentionDays` in `~/.maccleanerrc` now take effect; they were read and ignored
+- `backup --restore` no longer overwrites files that exist again: it reports them and keeps the backup copy
+- `clean --yes` no longer stops at the donation question
+- `system-logs` no longer lists `/var/log`, which is protected: every clean of it failed and exited with code 1
+- Docker volumes, which are never pruned, are no longer counted as reclaimable
+- Docker and Homebrew cleanups are no longer killed after 30 seconds
+- npm releases always publish from a GitHub-hosted runner, as Trusted Publishing requires
+
 ### Added
+- Repository artifact cleanup (`rust-artifacts`, `node-build-artifacts`, `go-artifacts`), `--live` review and `clean --json` (#99)
 - **`mac-cleaner-cli app install`** (alias `app update`) installs or updates the menu bar app: it downloads the build for your Mac from the latest GitHub release, verifies its SHA-256 digest and installs it into `/Applications` (or `~/Applications`), with `--no-open` and `--dir`. Because the download doesn't carry the quarantine attribute, the unsigned app opens without the Gatekeeper prompt
 - **`install.sh`** for installing the app without Node.js: `curl -fsSL https://guhcostan.github.io/mac-cleaner-cli/install.sh | bash`
 - CI installs the app with both installers on macOS and checks the bundle, its signature and that it isn't quarantined

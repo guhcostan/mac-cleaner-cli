@@ -16,6 +16,7 @@ describe("scanners index", () => {
       "downloads",
       "browser-cache",
       "dev-cache",
+      "xcode-archives",
       "homebrew",
       "docker",
       "ios-backups",
@@ -44,7 +45,7 @@ describe("scanners index", () => {
   it("should get all scanners", () => {
     const scanners = getAllScanners();
 
-    expect(scanners).toHaveLength(20);
+    expect(scanners).toHaveLength(21);
     for (const scanner of scanners) {
       expect(scanner.category).toBeDefined();
       expect(scanner.scan).toBeDefined();

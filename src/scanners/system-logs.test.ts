@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdtemp, writeFile, mkdir, rm, chmod } from 'fs/promises';
+import { mkdtemp, writeFile, mkdir, rm } from 'fs/promises';
 import { join } from 'path';
 import { tmpdir } from 'os';
 import { SystemLogsScanner } from './system-logs.js';
@@ -44,7 +44,7 @@ describe('SystemLogsScanner', () => {
     expect(result.items.length).toBe(2);
   });
 
-  it('should scan system logs directory when accessible', async () => {
+  it('does not list /var/log, which is protected and can never be cleaned', async () => {
     const userLogs = join(testDir, 'UserLogs');
     const systemLogs = join(testDir, 'SystemLogs');
     await mkdir(userLogs);
@@ -60,28 +60,7 @@ describe('SystemLogsScanner', () => {
 
     const result = await scanner.scan();
 
-    expect(result.items.length).toBe(2);
-  });
-
-  it('should handle permission denied on system logs', async () => {
-    const userLogs = join(testDir, 'UserLogs');
-    const systemLogs = join(testDir, 'SystemLogs');
-    await mkdir(userLogs);
-    await mkdir(systemLogs);
-    await writeFile(join(userLogs, 'app.log'), 'user log');
-    await chmod(systemLogs, 0o000);
-
-    vi.spyOn(paths, 'PATHS', 'get').mockReturnValue({
-      ...paths.PATHS,
-      userLogs: userLogs,
-      systemLogs: systemLogs,
-    });
-
-    const result = await scanner.scan();
-
-    expect(result.items.length).toBe(1);
-    
-    await chmod(systemLogs, 0o755);
+    expect(result.items.map((i) => i.name)).toEqual(['app.log']);
   });
 
   it('should handle missing log directories', async () => {

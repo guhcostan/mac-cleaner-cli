@@ -7,6 +7,10 @@ import { constants } from 'fs';
 import { homedir } from 'os';
 import { join, resolve } from 'path';
 
+const QUERY_TIMEOUT_MS = 30_000;
+/** Deleting tens of gigabytes takes minutes; this only stops a hung process. */
+const CLEANUP_TIMEOUT_MS = 30 * 60_000;
+
 /**
  * Known safe Homebrew binary locations.
  */
@@ -44,10 +48,10 @@ async function findBrewBinary(): Promise<string | null> {
 /**
  * Executes a command using spawn and returns stdout.
  */
-function execCommand(command: string, args: string[]): Promise<string> {
+function execCommand(command: string, args: string[], timeout = QUERY_TIMEOUT_MS): Promise<string> {
   return new Promise((resolve, reject) => {
     const proc = spawn(command, args, {
-      timeout: 30000,
+      timeout,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 
@@ -168,7 +172,7 @@ export class HomebrewScanner extends BaseScanner {
 
     try {
       const beforeSize = items.reduce((sum, item) => sum + item.size, 0);
-      await execCommand(this.brewPath, ['cleanup', '--prune=all']);
+      await execCommand(this.brewPath, ['cleanup', '--prune=all'], CLEANUP_TIMEOUT_MS);
       freedSpace = beforeSize;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown error';

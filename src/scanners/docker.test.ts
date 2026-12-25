@@ -151,6 +151,14 @@ describe('DockerScanner', () => {
       expect(argsOfSpawnCalls()).toEqual(['image prune -a -f']);
     });
 
+    it('gives a prune far longer than the 30 seconds of a query', async () => {
+      await withDockerAvailable();
+
+      await scanner.clean([{ path: 'docker:images', size: 50, name: 'Docker images', isDirectory: false }]);
+
+      expect((mockSpawn.mock.calls[0][2] as { timeout: number }).timeout).toBeGreaterThanOrEqual(10 * 60_000);
+    });
+
     it('runs one command per selected type', async () => {
       await withDockerAvailable();
 

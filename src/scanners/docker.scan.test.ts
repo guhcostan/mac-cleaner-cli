@@ -95,7 +95,7 @@ describe('DockerScanner scan', () => {
       expect(spawnCalls).toHaveLength(0);
     });
 
-    it('should report reclaimable space per resource type', async () => {
+    it('should report reclaimable space per resource type, leaving volumes out', async () => {
       dockerInstalled();
 
       const result = await scanner.scan();
@@ -108,10 +108,9 @@ describe('DockerScanner scan', () => {
       ]);
       expect(result.items).toEqual([
         { path: 'docker:images', size: 2.5 * 1024 ** 3, name: 'Docker Images', isDirectory: false },
-        { path: 'docker:local-volumes', size: 512 * 1024 ** 2, name: 'Docker Local Volumes', isDirectory: false },
         { path: 'docker:build-cache', size: 3 * 1024 ** 3, name: 'Docker Build Cache', isDirectory: false },
       ]);
-      expect(result.totalSize).toBe(2.5 * 1024 ** 3 + 512 * 1024 ** 2 + 3 * 1024 ** 3);
+      expect(result.totalSize).toBe(2.5 * 1024 ** 3 + 3 * 1024 ** 3);
     });
 
     it('should ignore unknown resource types', async () => {

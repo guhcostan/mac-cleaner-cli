@@ -6,6 +6,7 @@ export type CategoryId =
   | 'downloads'
   | 'browser-cache'
   | 'dev-cache'
+  | 'xcode-archives'
   | 'homebrew'
   | 'docker'
   | 'ios-backups'
@@ -150,6 +151,8 @@ export interface ScannerOptions extends RepoRequestOptions {
   verbose?: boolean;
   daysOld?: number;
   minSize?: number;
+  /** Temp files with anything newer than this are left alone. Default: 24. */
+  tempFilesMinAgeHours?: number;
 }
 
 export interface Scanner {
@@ -174,7 +177,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     id: 'system-logs',
     name: 'System Log Files',
     group: 'System Junk',
-    description: 'System and application logs',
+    description: 'Application logs in ~/Library/Logs',
     safetyLevel: 'moderate',
     safetyNote: 'Logs may be useful for debugging issues',
   },
@@ -182,7 +185,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     id: 'temp-files',
     name: 'Temporary Files',
     group: 'System Junk',
-    description: 'Temporary files in /tmp and /var/folders',
+    description: 'Temporary files in /tmp and /var/folders, untouched for 24 hours',
     safetyLevel: 'safe',
   },
   'trash': {
@@ -196,7 +199,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     id: 'downloads',
     name: 'Old Downloads',
     group: 'Storage',
-    description: 'Downloads older than 30 days',
+    description: 'Downloads older than 30 days (downloadsDaysOld in the config)',
     safetyLevel: 'risky',
     safetyNote: 'May contain important files you forgot about',
     supportsFileSelection: true,
@@ -215,6 +218,15 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     description: 'npm, yarn, pip, Xcode DerivedData, CocoaPods cache',
     safetyLevel: 'moderate',
     safetyNote: 'Projects will need to rebuild/reinstall dependencies',
+  },
+  'xcode-archives': {
+    id: 'xcode-archives',
+    name: 'Xcode Archives',
+    group: 'Development',
+    description: 'Archived app builds and their dSYMs',
+    safetyLevel: 'risky',
+    safetyNote: 'Archives cannot be regenerated: without their dSYMs, crash reports of released builds cannot be symbolicated',
+    supportsFileSelection: true,
   },
   'homebrew': {
     id: 'homebrew',

@@ -256,7 +256,7 @@ program
   .description('Manage backups')
   .option('--list', 'List all backups')
   .option('--restore <dir>', 'Restore a backup back to its original locations')
-  .option('--clean', 'Delete old backups permanently (older than 7 days), reclaiming disk space')
+  .option('--clean', 'Delete old backups permanently (older than backupRetentionDays, 7 by default), reclaiming disk space')
   .action(action(async (options) => {
     if (options.list) {
       const backups = await listBackups();

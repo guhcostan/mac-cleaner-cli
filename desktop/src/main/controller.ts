@@ -158,7 +158,9 @@ export class CleanerController {
     const ids = this.validIds(settings.autoClean.categories).filter(isAllowedInAutoClean);
 
     const record = await this.exclusive(mode, async () => {
-      const results = await scanCategories(this.deps.registry, ids, (e) => this.setProgress(mode, e));
+      const results = await scanCategories(this.deps.registry, ids, (e) => this.setProgress(mode, e), {
+        tempFilesMinAgeHours: settings.autoClean.tempFilesMinAgeHours,
+      });
       return cleanScanResults(this.deps.registry, mode, results, {
         now: this.now,
         itemFilter: (result) =>

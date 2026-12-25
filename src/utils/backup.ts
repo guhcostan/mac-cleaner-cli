@@ -1,9 +1,10 @@
-import { mkdir, rename, readdir, stat, rm, cp } from 'fs/promises';
+import { mkdir, rename, readdir, stat, lstat, rm, cp } from 'fs/promises';
 import { join, dirname, resolve, relative } from 'path';
 import { homedir } from 'os';
 import type { CleanableItem } from '../types.js';
 import { preflightItem } from './fs.js';
-import { debugError } from './errors.js';
+import { debugError, errorCode } from './errors.js';
+import { loadConfig } from './config.js';
 
 const BACKUP_DIR = join(homedir(), '.mac-cleaner-cli', 'backup');
 const BACKUP_RETENTION_DAYS = 7;
@@ -179,7 +180,8 @@ export async function backupItems(
 export async function cleanOldBackups(): Promise<number> {
   let cleaned = 0;
   const now = Date.now();
-  const maxAge = BACKUP_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+  const retentionDays = (await loadConfig()).backupRetentionDays ?? BACKUP_RETENTION_DAYS;
+  const maxAge = retentionDays * 24 * 60 * 60 * 1000;
 
   try {
     const entries = await readdir(BACKUP_DIR);
@@ -263,6 +265,17 @@ async function getBackupSize(dir: string): Promise<number> {
   return size;
 }
 
+/** Like `exists`, but also true for a dangling symlink; other errors propagate. */
+async function pathExists(path: string): Promise<boolean> {
+  try {
+    await lstat(path);
+    return true;
+  } catch (error) {
+    if (errorCode(error) === 'ENOENT') return false;
+    throw error;
+  }
+}
+
 export async function restoreBackup(backupDir: string): Promise<{ success: number; failed: number; errors: string[] }> {
   let success = 0;
   let failed = 0;
@@ -328,6 +341,13 @@ export async function restoreBackup(backupDir: string): Promise<{ success: numbe
         }
 
         try {
+          // `rename` replaces the target silently, and whatever is there now is
+          // newer than the backup. Keep both: the backup stays where it is.
+          if (await pathExists(targetPath)) {
+            errors.push(`Not restored, a file already exists at ${targetPath} (the backup copy was kept at ${entryPath})`);
+            failed++;
+            continue;
+          }
           await mkdir(dirname(targetPath), { recursive: true });
           await rename(entryPath, targetPath);
           success++;

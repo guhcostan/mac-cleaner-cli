@@ -1,6 +1,6 @@
 {
   "name": "mac-cleaner-cli",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "macOS CLI tool to free up disk space \u2014 removes caches, logs, Homebrew leftovers, Xcode DerivedData, and junk files",
   "type": "module",
   "bin": {
